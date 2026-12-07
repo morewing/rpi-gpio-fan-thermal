@@ -1,0 +1,19 @@
+[Unit]
+Description=GPIO18 fan thermal control (80C on / 70C off)
+After=multi-user.target
+
+[Service]
+Type=simple
+# 以普通用户运行，只额外授予 gpio 组权限，不以 root 身份跑
+User=doubao
+SupplementaryGroups=gpio
+ExecStart=/usr/local/bin/fanctl auto
+Restart=always
+RestartSec=3
+# 静默：不要任何运行期输出
+StandardOutput=null
+StandardError=journal
+SyslogIdentifier=fanctl
+
+[Install]
+WantedBy=multi-user.target
